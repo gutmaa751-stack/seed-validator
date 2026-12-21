@@ -11,6 +11,7 @@ Crypto wallet owners verifying a written-down recovery phrase.
 - 12 numbered inputs, paste auto-distribution, instant Válida/Inválida with reason (count, unknown words, checksum)
 - Unknown words highlighted red + typo suggestions (clickable), Limpar button, privacy notice, info notes
 - .txt import (one phrase per line), lists only valid lines with line number, read locally
+- Export valid phrases to .txt (validas_<arquivo>.txt), generated locally
 
 ## Backlog
 - P1: 15/18/21/24 words, Portuguese wordlist

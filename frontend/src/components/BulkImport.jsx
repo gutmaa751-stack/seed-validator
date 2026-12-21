@@ -1,6 +1,15 @@
 import { useRef, useState } from "react";
-import { FileUp, CheckCircle2, X } from "lucide-react";
+import { FileUp, CheckCircle2, X, Download } from "lucide-react";
 import { checkPhrase, splitPhrase } from "@/lib/seed";
+
+const exportValid = ({ name, valid }) => {
+  const url = URL.createObjectURL(new Blob([valid.map((v) => v.phrase).join("\n") + "\n"], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `validas_${name.replace(/\.txt$/i, "")}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
 
 const findValid = (text) =>
   text.split(/\r?\n/).flatMap((line, i) => {
@@ -27,11 +36,16 @@ export const BulkImport = () => {
           <h2 className="font-display text-2xl font-semibold tracking-tight">Importar arquivo .txt</h2>
           <p className="mt-1 text-sm text-slate-600">Uma frase de 12 palavras por linha. Mostramos só as válidas. O arquivo é lido no seu aparelho e não é enviado.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <input ref={inputRef} type="file" accept=".txt,text/plain" onChange={onFile} className="hidden" data-testid="bulk-file-input" />
           <button type="button" data-testid="bulk-import-button" onClick={() => inputRef.current?.click()} className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-transform hover:bg-slate-800 active:scale-95">
             <FileUp className="h-4 w-4" /> Escolher arquivo
           </button>
+          {data?.valid.length > 0 && (
+            <button type="button" data-testid="bulk-export-button" onClick={() => exportValid(data)} className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white transition-transform hover:bg-emerald-700 active:scale-95">
+              <Download className="h-4 w-4" /> Exportar válidas (.txt)
+            </button>
+          )}
           {data && (
             <button type="button" data-testid="bulk-clear-button" onClick={() => setData(null)} className="inline-flex items-center gap-1 rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium transition-colors hover:border-slate-900">
               <X className="h-4 w-4" /> Limpar
