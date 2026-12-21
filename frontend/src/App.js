@@ -4,6 +4,7 @@ import { ShieldCheck, Eraser } from "lucide-react";
 import { WordInput } from "@/components/WordInput";
 import { ResultPanel } from "@/components/ResultPanel";
 import { InfoNotes } from "@/components/InfoNotes";
+import { BulkImport } from "@/components/BulkImport";
 import { checkPhrase, splitPhrase } from "@/lib/seed";
 
 const EMPTY = Array(12).fill("");
@@ -76,6 +77,8 @@ function App() {
         <div className="mt-8">
           <ResultPanel result={result} />
         </div>
+
+        <BulkImport />
 
         <InfoNotes />
       </main>
