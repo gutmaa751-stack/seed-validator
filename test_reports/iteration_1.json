@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only test of the BIP39 12-word validator (Portuguese UI) using Playwright on desktop (1920x1080) and mobile (390x844). Every requested flow works: banner, 12 inputs, empty start state, paste and fill splitting the phrase across fields, valid vectors, checksum fail, typo with suggestions and click-to-fix, missing words, 13 and 14 words, uppercase input, comma-separated input, and Limpar (clear, which also focuses field 1). Validation made no backend or API calls. The mobile layout has no horizontal overflow. Found 2 minor issues.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "App.distribute / checkPhrase count message", "issue": "Pasting exactly 12 words into field 2 says 'A frase colada tem 13 palavras' although 12 were pasted. The extra count is start+parts-12, and the message adds 12 to it. The message should use the real overflow (for example 'Sobraram X palavras além do campo 12') or the pasted count.", "selector": "[data-testid='result-detail']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "WordInput invalid state", "issues": ["The label has both bg-white and bg-red-50. In the screenshot an invalid field still looks white, so the red tint never shows. Only the red text and red border appear, and while the field has focus the border turns slate-900 (focus-within), so only the red text is left. Remove bg-white when the field is invalid."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "(Low) Fix the overflow count message when pasting into a field other than #1",
+    "(Low) Remove the conflicting bg-white on an invalid WordInput so the red background shows; consider keeping the red border while focused"
+  ],
+  "critical_code_review_comments": [
+    "In distribute, paste into field N>1 with fewer than 12 words: later fields keep their old values. This is acceptable, but worth knowing.",
+    "Valid behaviour: setWord trims the input, so a trailing space does not move to the next field. Typing 'word ' and expecting focus to jump to the next field does not happen."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100% of requested flows (2 minor cosmetic/message issues)"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend-only app. Paste was simulated with a dispatched ClipboardEvent and a DataTransfer; page.fill with a multi-word string also triggers the split. Passing vectors: 'abandon x11 about' and 'legal winner thank year wave sausage worth useful legal winner thank yellow'."
+}

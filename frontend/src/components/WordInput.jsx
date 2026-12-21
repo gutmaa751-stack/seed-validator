@@ -7,8 +7,8 @@ export const WordInput = ({ index, value, onChange, onPaste, onPick, inputRef })
   return (
     <div className="flex flex-col gap-1">
       <label
-        className={`group flex items-center gap-2 rounded-lg border bg-white px-3 h-12 transition-colors duration-150 focus-within:border-slate-900 ${
-          bad ? "border-red-400 bg-red-50" : filled ? "border-slate-300" : "border-slate-200"
+        className={`group flex items-center gap-2 rounded-lg border px-3 h-12 transition-colors duration-150 ${
+          bad ? "border-red-500 bg-red-50" : `bg-white focus-within:border-slate-900 ${filled ? "border-slate-300" : "border-slate-200"}`
         }`}
       >
         <span className="w-5 shrink-0 text-right font-mono text-xs text-slate-400">{index + 1}</span>

@@ -37,7 +37,7 @@ export const splitPhrase = (text) => text.toLowerCase().split(/[\s,;]+/).filter(
 export const checkPhrase = (words, extra) => {
   const filled = words.filter((w) => normalize(w));
   if (filled.length === 0 && !extra) return { status: "empty" };
-  if (extra) return { status: "invalid", reason: "count", detail: `A frase colada tem ${12 + extra} palavras. Este verificador aceita exatamente 12.` };
+  if (extra) return { status: "invalid", reason: "count", detail: `Há ${extra} palavra(s) a mais além do campo 12. Este verificador aceita exatamente 12.` };
   const unknown = words.map((w, i) => (normalize(w) && !isKnown(w) ? i : -1)).filter((i) => i >= 0);
   if (unknown.length) return { status: "invalid", reason: "unknown", unknown, detail: `${unknown.length === 1 ? "1 palavra não está" : `${unknown.length} palavras não estão`} na lista oficial BIP39: ${unknown.map((i) => `#${i + 1}`).join(", ")}.` };
   if (filled.length < 12) return { status: "invalid", reason: "count", detail: `Faltam ${12 - filled.length} de 12 palavras.` };
