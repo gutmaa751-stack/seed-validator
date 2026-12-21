@@ -1,0 +1,196 @@
+{
+  "project_overview": {
+    "name": "Validador de Frase Semente (Seed Phrase Validator)",
+    "description": "Ferramenta client-side elegante, segura e confiável em Português para verificar validade técnica de frases mnemônicas de 12 palavras (padrão BIP-39), destacando palavras ausentes da wordlist, erros de digitação com sugestões e validação do checksum criptográfico.",
+    "app_type": "single-page frontend tool (zero backend, zero tracking, 100% local)",
+    "target_audience": "Usuários de criptomoedas, novatos e detentores de carteiras que precisam conferir se anotaram corretamente suas 12 palavras sem risco de expor chaves.",
+    "emotional_tone": "Sóbrio, de alta precisão técnica, focado em privacidade, ultra-confiável ('Cryptographic Vault meets Swiss Editorial Utility')."
+  },
+  "design_archetype": {
+    "archetype": "Swiss & High-Contrast with Organic Security Warmth (Archetype 4 + Dark Slate Security Mode)",
+    "visual_philosophy": "Precisão matemática. Nenhuma distração desnecessária, tipografia monospace e sans cirúrgica, feedback imediato em verde esmeralda para Válido e vermelho sinal para Inválido, superfícies táteis e selo claro de privacidade que gera tranquilidade psicológica imediata.",
+    "anti_patterns_avoided": [
+      "No rainbow tech gradients or generic Web3 hype aesthetics",
+      "No centered text soup without architectural alignment",
+      "No transparent dropdown/popover backgrounds",
+      "No Inter for headlines - using clean high-impact display/sans hierarchy",
+      "No AI slop icons or emojis as UI icons"
+    ]
+  },
+  "typography": {
+    "headline_font": "Outfit, -apple-system, BlinkMacSystemFont, sans-serif",
+    "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "code_font": "JetBrains Mono, Menlo, Monaco, Consolas, 'Courier New', monospace",
+    "scale": {
+      "h1": "text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-slate-100",
+      "h2": "text-xl sm:text-2xl font-medium tracking-tight text-slate-800 dark:text-slate-200",
+      "h3": "text-lg sm:text-xl font-medium text-slate-800 dark:text-slate-200",
+      "body": "text-base leading-relaxed text-slate-600 dark:text-slate-400",
+      "small": "text-xs font-mono tracking-wider uppercase text-slate-500 dark:text-slate-400",
+      "word_input": "font-mono text-sm sm:text-base tracking-wide font-medium"
+    }
+  },
+  "colors": {
+    "theme_mode": "Support clean Light Mode by default with Dark Mode toggle (Dark Slate / Deep Navy #0B0F17 background for security command feel)",
+    "palette": {
+      "light": {
+        "background": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "surface_subtle": "#F1F5F9",
+        "border": "#E2E8F0",
+        "border_focus": "#0F172A",
+        "text_primary": "#0F172A",
+        "text_secondary": "#475569",
+        "text_muted": "#94A3B8"
+      },
+      "dark": {
+        "background": "#090D14",
+        "surface": "#0F1622",
+        "surface_subtle": "#162030",
+        "border": "#1E293B",
+        "border_focus": "#38BDF8",
+        "text_primary": "#F8FAFC",
+        "text_secondary": "#94A3B8",
+        "text_muted": "#64748B"
+      },
+      "validation_states": {
+        "valid_emerald": {
+          "bg_light": "#ECFDF5",
+          "border_light": "#A7F3D0",
+          "text_light": "#065F46",
+          "bg_dark": "rgba(6, 78, 59, 0.25)",
+          "border_dark": "#059669",
+          "text_dark": "#34D399",
+          "badge": "#10B981"
+        },
+        "invalid_ruby": {
+          "bg_light": "#FEF2F2",
+          "border_light": "#FECACA",
+          "text_light": "#991B1B",
+          "bg_dark": "rgba(153, 27, 27, 0.25)",
+          "border_dark": "#DC2626",
+          "text_dark": "#F87171",
+          "badge": "#EF4444"
+        },
+        "warning_amber": {
+          "bg_light": "#FFFBEB",
+          "border_light": "#FDE68A",
+          "text_light": "#92400E",
+          "bg_dark": "rgba(120, 53, 15, 0.25)",
+          "border_dark": "#D97706",
+          "text_dark": "#FBBF24"
+        }
+      }
+    }
+  },
+  "layout_and_grid": {
+    "container": "max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12",
+    "header_nav": "w-full border-b border-border/80 bg-background/90 backdrop-blur-xl sticky top-0 z-40 py-3.5 px-4 sm:px-8 flex items-center justify-between",
+    "security_banner": "p-3.5 sm:p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 flex items-start gap-3 text-xs sm:text-sm my-6",
+    "words_grid": "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5 my-6",
+    "paste_area": "p-4 sm:p-5 rounded-xl border border-dashed border-border bg-card/60 mb-6",
+    "result_panel": "p-6 sm:p-8 rounded-2xl border transition-all duration-300 shadow-sm",
+    "educational_faq": "mt-12 pt-8 border-t border-border grid grid-cols-1 md:grid-cols-2 gap-6"
+  },
+  "key_components_structure": [
+    {
+      "component_path": "/app/frontend/src/components/Header.js",
+      "purpose": "Barra de navegação com identidade 'BIP-39 Verifier', selo '100% Local / Offline Capable' e alternador de tema Claro/Escuro.",
+      "test_id": "app-header"
+    },
+    {
+      "component_path": "/app/frontend/src/components/PrivacyBanner.js",
+      "purpose": "Aviso visual de privacidade com ícone de escudo verde: 'Nada é enviado ou armazenado. Toda validação ocorre exclusivamente no seu navegador.'",
+      "test_id": "privacy-notice-banner"
+    },
+    {
+      "component_path": "/app/frontend/src/components/PasteAutoDistributor.js",
+      "purpose": "Caixa de colar com botão rápido 'Colar frase completa'. Detecta e divide automaticamente 12 palavras por espaços ou quebras de linha e preenche os 12 slots numéricos.",
+      "test_id": "paste-phrase-box"
+    },
+    {
+      "component_path": "/app/frontend/src/components/WordGridInput.js",
+      "purpose": "Grid com 12 inputs individuais numerados (01 a 12). Suporta navegação por tecla Espaço/Enter/Tab, realce vermelho para palavra fora da wordlist BIP-39, e dropdown ou badge de sugestões de digitação (ex: Levenshtein distance contra wordlist oficial).",
+      "test_id": "seed-words-grid"
+    },
+    {
+      "component_path": "/app/frontend/src/components/ValidationResultCard.js",
+      "purpose": "Card de status de alta visibilidade: Verde grande para 'Frase Válida (Checksum e Wordlist OK)', Vermelho para 'Frase Inválida' com diagnóstico detalhado (palavra incorreta, quantidade incompleta, ou falha de checksum/ordem). Inclui botão de 'Copiar Relatório' e 'Limpar Tudo'.",
+      "test_id": "validation-result-card"
+    },
+    {
+      "component_path": "/app/frontend/src/components/LimitsDisclaimer.js",
+      "purpose": "Explicação essencial e transparente: 'O que significa Válido? Significa que a frase é matematicamente possível no padrão BIP-39. Não checa saldo em blockchain e não garante que seja a carteira com seus fundos.'",
+      "test_id": "limits-explanation-section"
+    },
+    {
+      "component_path": "/app/frontend/src/components/TypoSuggestionsPopover.js",
+      "purpose": "Exibe palavras semelhantes sugeridas da lista BIP-39 de 2048 palavras para qualquer entrada com erro tipográfico (ex: 'appla' -> 'apple').",
+      "test_id": "typo-suggestions-container"
+    }
+  ],
+  "testing_attributes": {
+    "mandatory_data_testids": [
+      "app-header",
+      "theme-toggle-button",
+      "privacy-notice-banner",
+      "paste-phrase-textarea",
+      "paste-phrase-button",
+      "clear-all-button",
+      "word-input-1",
+      "word-input-2",
+      "word-input-3",
+      "word-input-4",
+      "word-input-5",
+      "word-input-6",
+      "word-input-7",
+      "word-input-8",
+      "word-input-9",
+      "word-input-10",
+      "word-input-11",
+      "word-input-12",
+      "word-slot-indicator",
+      "validation-status-badge",
+      "validation-result-title",
+      "validation-result-reason",
+      "typo-suggestion-item",
+      "limits-explanation-section",
+      "sample-valid-phrase-button",
+      "sample-invalid-phrase-button"
+    ]
+  },
+  "bip39_validation_logic": {
+    "standard": "BIP-0039 English Wordlist (2048 words)",
+    "rules_to_implement": [
+      "Count check: exatamente 12 palavras para verificação mnemônica padrão de 128-bit entropy",
+      "Wordlist check: cada uma das palavras deve existir na wordlist oficial BIP-39",
+      "Checksum calculation: 12 palavras = 12 * 11 bits = 132 bits (128 bits entropia + 4 bits de checksum SHA-256 da entropia). Se os últimos 4 bits não baterem com o hash SHA-256 dos primeiros 128 bits, a frase é INVÁLIDA (ordem errada ou palavra final incorreta).",
+      "Typo detection: Algoritmo de distância Levenshtein / Damerau-Levenshtein comparando palavras digitadas inválidas contra a wordlist oficial para sugerir correções rápidas em 1 clique."
+    ],
+    "privacy_guarantee": "Zero network requests. A validação usa Web Crypto API (crypto.subtle.digest('SHA-256', ...)) direto no navegador."
+  },
+  "interactive_micro_details": [
+    "Botão 'Exemplo de Frase Válida' e 'Exemplo de Frase Inválida' para testes imediatos sem precisar inventar",
+    "Toggle 'Ocultar/Exibir palavras' (modo privacidade para evitar olhares curiosos na tela)",
+    "Contador de palavras preenchidas (ex: 12/12) com indicador de progresso",
+    "Sonner Toast em ações como 'Tudo limpo' ou 'Frase colada com sucesso'"
+  ],
+  "instructions_to_main_agent": [
+    "Implement pure React frontend components using .js and .jsx files (not TypeScript).",
+    "Embed the official BIP-39 English wordlist (2048 words) as a dedicated local JS data file (/app/frontend/src/data/bip39Words.js) for instant offline lookups and Levenshtein suggestion logic.",
+    "Implement real SHA-256 checksum verification using standard browser crypto.subtle so mathematical validation is 100% genuine and accurate.",
+    "Ensure UI is strictly in natural, professional Brazilian Portuguese ('Validar Frase Semente', 'Palavra ausente no dicionário BIP-39', 'Checksum incorreto', etc.).",
+    "Include every required data-testid on inputs, buttons, and result containers.",
+    "Keep layout clean, sober and trustworthy: generous padding, clear card borders, high-contrast badges for Válido (Green) and Inválido (Red)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "general": [
+      "Avoid 'AI slop' aesthetics: no generic centered text blobs, no chaotic neon gradients.",
+      "Dark colors look good when used independently without muddy gradients. Use crisp borders and subtle card elevations.",
+      "DO NOT apply universal transition like 'transition: all'. Use targeted transitions ('transition: background-color 0.2s ease, border-color 0.2s ease').",
+      "DO NOT center align the main app container with text-align: center.",
+      "Use Sonner for toasts.",
+      "Containers with borders MUST have generous internal padding (p-6 or p-8) to prevent text collision."
+    ]
+  }
+}
